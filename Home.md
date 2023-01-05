@@ -43,9 +43,13 @@ and finally the **"src"** folder where the source files of Phenix Blocks and Phe
 
 `a block that let create a grid system Container for row and columns or just to contain your content in specific maximized wrapper and it comes with 6 Different sizes.`
 
-**2. Row Block**
+**2. Row Column Blocks**
 
 `a block that let create a grid system row to contain responsive columns that change size on each screen size from 5 responsive breakpoints with all the Flex-Box Grid properties and features.`
+
+**3. Responsive Logo**
+
+`creating responsive and dynamic logo for your website with this small block component, it works just like the core "site-logo" block with extra feature to make it change in the mobile screen to the fecicon or custom small icon.`
 
 ###
 
