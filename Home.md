@@ -37,6 +37,8 @@ and finally the **"src"** folder where the source files of Phenix Blocks and Phe
  📄etc...
 ```
 
+---
+
 ### Gutenberg Blocks List
 
 **1. Grid Container**
@@ -51,7 +53,7 @@ and finally the **"src"** folder where the source files of Phenix Blocks and Phe
 
 `creating responsive and dynamic logo for your website with this small block component, it works just like the core "site-logo" block with extra feature to make it change in the mobile screen to the fecicon or custom small icon.`
 
-###
+---
 
 ### PDS Editor Components
 
