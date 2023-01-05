@@ -53,6 +53,10 @@ and finally the **"src"** folder where the source files of Phenix Blocks and Phe
 
 `creating responsive and dynamic logo for your website with this small block component, it works just like the core "site-logo" block with extra feature to make it change in the mobile screen to the fecicon or custom small icon.`
 
+**4. Navigation Menu**
+
+`the navigation menu block let you show dynamic responsive menu,from the menu post type and assign a uniuqe location for it with the help of the PDS Locations Creator.`
+
 ---
 
 ### PDS Editor Components
