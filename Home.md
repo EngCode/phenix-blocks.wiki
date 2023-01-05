@@ -1,29 +1,53 @@
 # Welcome to Phenix Blocks
 
-### Responsive Design System for Wordpress Gutenberg Editor
+### Responsive Design System for WordPress Gutenberg Editor
 
-in this wiki you will find a quick guid and documentation for the plugin source code just for drafting, this plugin key features and functionality is
+in this wiki you will find a quick guide and documentation for the plugin source code just for drafting, this plugin key features and functionality is
 
-1. Optional Controls over the Core Blocks
-2. New Blocks build for Phenix Design System Framework
-3. WordPress Optimization Controls
-4. WordPress Admin UI Re-Style
-5. Custom Admin Controls and Options
-6. Custom API End-Point Creator
-7. Dynamic Menu Locations Creator
-8. Custom Post Types Creator
-9. Custom Taxonomies Creator
-10. Custom Meta-Box Creator
+1. Site-Editor Full Integration with Phenix Design Framework
+2. Core GB Blocks Optimizer
+3. CSS and JavaScript Optimization
+4. New Blocks build for PDS Framework
+5. WordPress Optimization Controls
+6. WordPress Admin UI Re-Style
+7. Custom Admin Controls and Options
+8. Custom API End-Point Creator
+9. Dynamic Menu Locations Creator
+10. Custom Post Types Creator
+11. Custom Taxonomies Creator
+12. Custom Meta-Box Creator
+
+### Source Files
+
+in the main folder you can find the list down below, which contain **"admin"** folder that have all the functions and method to create custom admin options pages and layouts
+
+in the **"assets"** folder you will find all the production css and js, images for the phenix design system core framework, and the custom WordPress blocks files.
+
+in the **"inc"** folder you will find the plugin PHP functions and methods for the front-end and theme optimization/supported features, default settings etc..
+
+and finally the **"src"** folder where the source files of Phenix Blocks and Phenix Design System lives will organized and the code is self documented
+
+```
+💼-pds-blocks
+ 📂-admin
+ 📂-assets
+ 📂-inc
+ 📂-src
+ 📄pds-blocks.php
+ 📄etc...
+```
 
 ### Gutenberg Blocks List
 
 **1. Grid Container**
 
-`a block that let create a grid system Container for row and columns or just to contain your content in specifce maximized wrapper and it comes with 6 Diffrent sizes.`
+`a block that let create a grid system Container for row and columns or just to contain your content in specific maximized wrapper and it comes with 6 Different sizes.`
 
 **2. Row Block**
 
-`a block that let create a grid system row to contain responsive columns that change size on each screen size from 5 responsive breadkpoint with all the Flex-Box Grid properties and features.`
+`a block that let create a grid system row to contain responsive columns that change size on each screen size from 5 responsive breakpoints with all the Flex-Box Grid properties and features.`
+
+###
 
 ### PDS Editor Components
 
@@ -33,4 +57,4 @@ in this wiki you will find a quick guid and documentation for the plugin source 
 
 **2. Phenix Background**
 
-`a component that make you change the background of an element to a color or gradient from the design system or custom imag`e
+`a component that make you change the background of an element to a color or gradient from the design system or custom images`
