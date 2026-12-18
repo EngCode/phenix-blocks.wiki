@@ -5,6 +5,7 @@ Block options are saved as attributes, and the renderer turns them into Phenix c
 | Where | Function | File |
 |---|---|---|
 | Static blocks (editor preview and `save()`) | `window.PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave, hasColors, isColumn, isGrid })` | `src/blocks/pds-helpers.js` |
+| Deprecated `save()` of static blocks (older markup, PB-269) | `OptionsRenderer({ …, legacy: '1.3.0' })`, handed to `PhenixBlocks.LegacyRenderers['1.3.0']` (one entry per released renderer from 1.0.0) | `src/blocks/pds-legacy-renderers.js` (built by `scripts/legacy/build-legacy-saves.mjs`) |
 | Dynamic blocks (PHP render callbacks) | `pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
 
 The JavaScript renderer reads its rules from **`src/blocks/options-map.json`** (PB-266). The PHP renderer is frozen: bug fixes only, no new options, until the dynamic blocks move to native blocks (PB-111, PB-210). A new option is added to the map, and only reaches dynamic blocks if it is also added to the PHP code. Changing the matching rules is an architectural decision: ask the maintainer first.
@@ -39,7 +40,7 @@ const renderProps = PhenixBlocks.OptionsRenderer({
 
 - **Matching:** `name` and `option` (the attribute), `sub` (one key or a list), `subPrefix`, `subIncludes`, `subExcludes`, `subPartOf`, `valueKind: "structured"` (objects, arrays and booleans), `isArray`, `hasValue` (`value.value` is set), `valueEquals`, `valueIncludes`, `typeEquals` (the block's `type` attribute) and `flag` (`isColumn`, `isGrid`, `isSave`, `hasColors`).
 - **Output (`to`):** `attr` (with `value` or the option's value, and `addClass`), `class`, `classes` (the value as class names), `container-class`, `container-classes`, `prefixed-class` (`<sub-key>-<value>`, with `skipBelow`), `prefixed-container-class`, `column-size`, `css` (with `suffix`), `color` (a class, or the CSS property for `var(…)` values), `skip` (stop, and skip the `after` rules), `none`, and `handler`.
-- **Handlers** are the cases a rule can't describe, written in `OptionsRenderer`: `buttonIcon`, `buttonType`, `lightbox`, `flexboxColumns`, `slider`, `background`, `overlayBackground`, `animation`, `support`, `mediaSetting`, `borderWidth`, `fallback` (the value as classes, on the container for grid layouts).
+- **Handlers** are the cases a rule can't describe, written in `OptionsRenderer`: `htmlAttribute` (the custom HTML attributes list, PB-196: `save()` only, each name checked by `PhenixBlocks.htmlAttributeAllowed()`), `buttonIcon`, `buttonType`, `lightbox`, `flexboxColumns`, `slider`, `background`, `overlayBackground`, `animation`, `support`, `mediaSetting`, `borderWidth`, `fallback` (the value as classes, on the container for grid layouts).
 - `scale` and `collector` mark the rules whose values off the scale get CSS from the spacing collector; the schema (PB-267) reads them too.
 
 The rules keep today's output exactly, known issues included: `npm run test:renderer` checks 672 cases (save and editor), so a change to the map that changes any class fails until `tests/renderer/cases.json` is updated on purpose.
@@ -92,7 +93,9 @@ What the rules do today:
 | `slider.*` | `data-*` on the container, in `save()` only |
 | anything else | the value is added as classes (`true`, `false`, `on`, `null`, `undefined` and URLs are ignored) |
 
-## PHP: `pds_blocks_options_render()`
+## PHP: `pds_blocks_options_render()` (deprecated)
+
+Deprecated in 2.0.0-alpha.2 and removed in 2.0.0 (PB-111). No current block uses it: blocks save their classes with `OptionsRenderer`. It runs only as the fallback for Posts Query and Taxonomies saved before PB-504/PB-505 and Breadcrumbs saved without their wrapper, which call it with `$internal = true` (no notice). Any other call raises `_deprecated_function()`. **Design System → Block Migration** (`admin/modules/block-migration.php`, `admin/block-migration.js`) converts those blocks with their own deprecations and saves them through the REST API; see the migration guide in `docs/migration/`.
 
 ```php
 $rendered = pds_blocks_options_render($block_attributes, '', '');
